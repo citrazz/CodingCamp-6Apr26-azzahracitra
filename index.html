@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main class="dashboard">
+
+    <!-- Greeting Widget -->
+    <section id="greeting" class="widget" aria-label="Greeting">
+      <p id="greeting-message"></p>
+      <p id="greeting-time"></p>
+      <p id="greeting-date"></p>
+    </section>
+
+    <!-- Focus Timer Widget -->
+    <section id="timer" class="widget" aria-label="Focus Timer">
+      <h2>Focus Timer</h2>
+      <div id="timer-display" aria-live="polite">25:00</div>
+      <div class="timer-controls">
+        <button id="timer-start" type="button">Start</button>
+        <button id="timer-stop" type="button">Stop</button>
+        <button id="timer-reset" type="button">Reset</button>
+      </div>
+    </section>
+
+    <!-- To-Do List Widget -->
+    <section id="todo" class="widget" aria-label="To-Do List">
+      <h2>TASKS</h2>
+      <form id="todo-form" novalidate>
+        <input type="text" id="todo-input" placeholder="Add a task…" aria-label="New task" autocomplete="off" />
+        <button type="submit">Add</button>
+        <span id="todo-error" role="alert" class="error-msg"></span>
+      </form>
+      <ul id="todo-list" aria-label="Task list"></ul>
+    </section>
+
+    <!-- Quick Links Widget -->
+    <section id="links" class="widget" aria-label="Quick Links">
+      <h2>Quick Links</h2>
+      <form id="links-form" novalidate>
+        <input type="text" id="links-label" placeholder="Label" aria-label="Link label" autocomplete="off" />
+        <input type="url" id="links-url" placeholder="https://example.com" aria-label="Link URL" autocomplete="off" />
+        <button type="submit">Add</button>
+        <span id="links-error" role="alert" class="error-msg"></span>
+      </form>
+      <ul id="links-list" aria-label="Quick links list"></ul>
+    </section>
+
+  </main>
+  <script src="js/app.js"></script>
+</body>
+</html>

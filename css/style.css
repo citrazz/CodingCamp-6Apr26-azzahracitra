@@ -1,0 +1,248 @@
+/* ── Reset ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Base ── */
+:root {
+  --gap: clamp(0.75rem, 2vw, 1.5rem);
+  --radius: 0.5rem;
+  --bg: #8b9ac8;
+  --surface: #1a1d27;
+  --border: #4663ac;
+  --text: #e2e4f0;
+  --muted: #ffffff;
+  --accent: #6c8ef5;
+  --danger: #e05c5c;
+  --done-color: #202e97;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  background: linear-gradient(135deg, #93a3e9 0%, #9d6acf 100%);
+  color: var(--text);
+  font-family: system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  padding: var(--gap);
+  overflow-x: hidden;
+}
+
+/* ── Dashboard grid ── */
+.dashboard {
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: 1fr;
+  max-width: 2560px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Two columns from 640px */
+@media (min-width: 640px) {
+  .dashboard {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Four columns from 1280px */
+@media (min-width: 1280px) {
+  .dashboard {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ── Widget card ── */
+.widget {
+  background:  rgba(160, 196, 228, 0.95);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--gap);
+  min-width: 0; /* prevent grid blowout */
+  overflow-wrap: break-word;
+}
+
+.widget h2 {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: 0.75rem;
+}
+
+/* ── Greeting ── */
+#greeting-message {
+  font-size: clamp(1.25rem, 3vw, 2rem);
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+#greeting-time {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+#greeting-date {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.95);
+  margin-top: 0.25rem;
+}
+
+/* ── Timer ── */
+#timer-display {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.75rem;
+}
+
+.timer-controls {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* ── Buttons ── */
+button {
+  cursor: pointer;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: rgba(99, 129, 158, 0.95);
+  color: var(--text);
+  padding: 0.35rem 0.85rem;
+  font-size: 0.875rem;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+button:hover {
+  background: var(--border);
+  border-color: var(--accent);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ── Forms ── */
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+  align-items: center;
+}
+
+input[type="text"],
+input[type="url"] {
+  flex: 1 1 120px;
+  min-width: 0;
+  max-width: 100%;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  padding: 0.35rem 0.6rem;
+  font-size: 0.875rem;
+}
+
+input[type="text"]:focus,
+input[type="url"]:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* ── Validation messages ── */
+.error-msg {
+  width: 100%;
+  font-size: 0.8rem;
+  color: var(--danger);
+  min-height: 1em;
+}
+
+/* ── Lists ── */
+ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+/* ── Task items ── */
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.task-item:last-child {
+  border-bottom: none;
+}
+
+.task-label {
+  flex: 1;
+  font-size: 0.9rem;
+  word-break: break-word;
+  min-width: 0;
+}
+
+.task-item.completed .task-label {
+  text-decoration: line-through;
+  color: var(--done-color);
+  opacity: 0.7;
+}
+
+/* ── Link items ── */
+.link-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.link-item:last-child {
+  border-bottom: none;
+}
+
+.link-btn {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  color: var(--accent);
+  border-color: transparent;
+  background: transparent;
+  font-size: 0.9rem;
+  word-break: break-word;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.link-btn:hover {
+  background: transparent;
+  text-decoration: underline;
+}
+
+/* ── Danger button (delete) ── */
+.btn-danger {
+  color: var(--danger);
+  border-color: transparent;
+  background: transparent;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.8rem;
+}
+
+.btn-danger:hover {
+  background: transparent;
+  border-color: var(--danger);
+}

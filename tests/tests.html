@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Personal Dashboard — Tests</title>
+  <style>
+    body { font-family: monospace; background: #0f1117; color: #e2e4f0; padding: 1rem; }
+    h1 { color: #6c8ef5; margin-bottom: 1rem; }
+    .suite { margin-bottom: 1.5rem; }
+    .suite-title { font-size: 1rem; font-weight: bold; color: #6c8ef5; margin-bottom: 0.5rem; }
+    .pass { color: #4caf50; }
+    .fail { color: #e05c5c; }
+    .result { margin: 0.2rem 0; font-size: 0.85rem; }
+    #summary { font-size: 1.1rem; font-weight: bold; margin-top: 1.5rem; padding: 0.75rem; border-radius: 4px; }
+    #summary.all-pass { background: #1a3a1a; color: #4caf50; }
+    #summary.has-fail { background: #3a1a1a; color: #e05c5c; }
+  </style>
+</head>
+<body>
+  <h1>Personal Dashboard — Test Suite</h1>
+  <div id="output"></div>
+  <div id="summary"></div>
+
+  <!-- Stub DOM elements required by app.js -->
+  <div style="display:none">
+    <p id="greeting-message"></p>
+    <p id="greeting-time"></p>
+    <p id="greeting-date"></p>
+    <div id="timer-display">25:00</div>
+    <button id="timer-start"></button>
+    <button id="timer-stop"></button>
+    <button id="timer-reset"></button>
+    <form id="todo-form"><input id="todo-input" /><span id="todo-error"></span></form>
+    <ul id="todo-list"></ul>
+    <form id="links-form">
+      <input id="links-label" />
+      <input id="links-url" />
+      <span id="links-error"></span>
+    </form>
+    <ul id="links-list"></ul>
+  </div>
+
+  <!-- Load fast-check from CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/fast-check@3/lib/bundle/fast-check.min.js"></script>
+  <!-- Load app under test -->
+  <script src="../js/app.js"></script>
+  <!-- Load tests -->
+  <script src="tests.js"></script>
+</body>
+</html>
